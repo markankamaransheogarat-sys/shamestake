@@ -1,0 +1,43 @@
+# Environment & secrets (CRITICAL: never commit real mnemonics or tokens)
+.env
+*.env
+ton_wallet_mnemonic.txt
+*.key
+*.pem
+
+# Python & Virtualenv
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env/
+build/
+dist/
+!frontend/dist/
+!frontend/dist/**
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Database & Runtime
+postgres_data/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# Editor & OS
+.DS_Store
+.idea/
+.vscode/
+Thumbs.db

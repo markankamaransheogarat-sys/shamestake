@@ -1,0 +1,12 @@
+[Unit]
+Description=ShameStake frontend static server
+After=network.target
+
+[Service]
+WorkingDirectory=/root/shamestake-frontend/dist
+ExecStart=/usr/bin/python3 -m http.server 8002 --bind 127.0.0.1
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

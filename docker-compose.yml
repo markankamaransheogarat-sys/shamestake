@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-shamestake}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-shamestake}
+      POSTGRES_DB: ${POSTGRES_DB:-shamestake}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-shamestake} -d ${POSTGRES_DB:-shamestake}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - shamestake-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-shamestake}:${POSTGRES_PASSWORD:-shamestake}@db:5432/${POSTGRES_DB:-shamestake}
+    ports:
+      - "${BACKEND_PORT:-8003}:8000"
+    volumes:
+      - ./backend/ton_wallet_mnemonic.txt:/app/ton_wallet_mnemonic.txt:ro
+    networks:
+      - shamestake-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-8002}:80"
+    networks:
+      - shamestake-network
+
+volumes:
+  postgres_data:
+
+networks:
+  shamestake-network:
+    driver: bridge
