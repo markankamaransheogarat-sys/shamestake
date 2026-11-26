@@ -25,5 +25,5 @@ jobs:
         run: python -m compileall -q app alembic scripts
       - name: Import smoke check
         env:
-          BOT_TOKEN: "123456789:AAHfakeTokenForCISmokeTestOnly12345"
+          BOT_TOKEN: "123456:ci_smoke_placeholder"
         run: python -c "from app.main import app; assert app is not None"
